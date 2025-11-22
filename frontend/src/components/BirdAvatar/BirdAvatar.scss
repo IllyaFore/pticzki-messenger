@@ -1,0 +1,426 @@
+/* Анимации только для плавания и свечения */
+@keyframes bird-avatar-float {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-6px);
+  }
+}
+
+@keyframes bird-avatar-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 22px 5px rgba(34, 211, 238, 0.2);
+  }
+}
+
+@keyframes bird-avatar-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  94% {
+    transform: scaleY(0.12);
+  }
+  96% {
+    transform: scaleY(1);
+  }
+}
+
+/* Корень */
+.bird-avatar {
+  text-align: center;
+  color: #e5e7eb;
+}
+
+.bird-avatar__caption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #e5e7eb;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.bird-avatar__scene {
+  position: relative;
+  width: 230px;
+  height: 190px;
+  margin: 0 auto;
+}
+
+/* Неоновый ореол */
+.bird-avatar__halo {
+  position: absolute;
+  inset: auto 0 18px 0;
+  margin: 0 auto;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.16) 0, transparent 60%);
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* Праща-силуэт */
+.bird-avatar__sling {
+  position: absolute;
+  inset: auto 0 20px 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.bird-avatar__sling-post {
+  width: 14px;
+  height: 70px;
+  background: linear-gradient(to right, #020617, #111827);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+}
+
+.bird-avatar__sling-post--left {
+  transform: rotate(-7deg);
+  margin-right: 26px;
+}
+
+.bird-avatar__sling-post--right {
+  transform: rotate(7deg);
+  margin-left: 26px;
+}
+
+.bird-avatar__sling-band {
+  position: absolute;
+  bottom: 64px;
+  width: 120px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    rgba(148, 163, 184, 0.4),
+    rgba(51, 65, 85, 0.9)
+  );
+  box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.9);
+}
+
+.bird-avatar__sling-base {
+  position: absolute;
+  bottom: 10px;
+  width: 82px;
+  height: 20px;
+  background: #020617;
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.9);
+}
+
+/* ПТИЦА */
+.bird-avatar__bird {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bird-avatar-float 3.4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.bird-avatar__body {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 10%, #111827 0, #020617 40%, #000 100%);
+  box-shadow:
+    0 12px 22px rgba(0, 0, 0, 0.9),
+    0 0 24px rgba(15, 23, 42, 0.9);
+}
+
+/* Плащ */
+.bird-avatar__coat {
+  position: absolute;
+  width: 120px;
+  height: 90px;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 0, #020617 0, #000 80%);
+  border-radius: 60% 60% 50% 50%;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 1);
+}
+
+.bird-avatar__belly {
+  position: absolute;
+  width: 90px;
+  height: 76px;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 0, rgba(15, 23, 42, 0.9) 0, #020617 70%);
+  border-radius: 70% 70% 50% 50%;
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.9);
+}
+
+/* Хвост */
+.bird-avatar__tail {
+  position: absolute;
+  left: -10px;
+  bottom: 22px;
+  width: 38px;
+  height: 40px;
+}
+
+.bird-avatar__tail span {
+  position: absolute;
+  width: 24px;
+  height: 9px;
+  background: #020617;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+}
+
+.bird-avatar__tail span:nth-child(1) {
+  top: 4px;
+  transform: rotate(-18deg);
+}
+
+.bird-avatar__tail span:nth-child(2) {
+  top: 14px;
+  transform: rotate(0deg);
+}
+
+.bird-avatar__tail span:nth-child(3) {
+  top: 24px;
+  transform: rotate(18deg);
+}
+
+/* ШЛЯПА */
+.bird-avatar__hat {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  width: 90px;
+  height: 50px;
+  transform: translateX(-50%);
+}
+
+.bird-avatar__hat-brim {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100%;
+  height: 14px;
+  transform: translateX(-50%);
+  background: #020617;
+  border-radius: 999px;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.9),
+    0 0 12px rgba(15, 23, 42, 0.9);
+}
+
+.bird-avatar__hat-crown {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 64px;
+  height: 32px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle at 50% 0, #111827 0, #020617 90%);
+  border-radius: 10px 10px 8px 8px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.9);
+}
+
+.bird-avatar__hat-band {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 6px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(129, 140, 248, 0.9),
+    rgba(56, 189, 248, 0.9)
+  );
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+}
+
+/* ЛИЦО — центрируем всё относительно головы */
+.bird-avatar__face {
+  position: absolute;
+  top: 36px;   /* вертикальное положение "лица" на круге */
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* ЦЕНТР по горизонтали */
+  pointer-events: none;
+}
+
+/* ОЧКИ строго по центру */
+.bird-avatar__glasses {
+  display: flex;
+  justify-content: center;   /* центрируем левое+правое стекло */
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  /* БЕЗ анимации смещения, чтобы не уезжали */
+}
+
+.bird-avatar__glass {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid #9ca3af;
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(148, 163, 184, 0.32) 0,
+    rgba(15, 23, 42, 0.96) 70%
+  );
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.9),
+    0 0 14px rgba(34, 211, 238, 0.35);
+  overflow: hidden;
+}
+
+.bird-avatar__glass::after {
+  content: "";
+  position: absolute;
+  width: 46px;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.3),
+    rgba(129, 140, 248, 0.12)
+  );
+  top: 7px;
+  left: -6px;
+  transform: rotate(-12deg);
+}
+
+.bird-avatar__glass-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 12px rgba(15, 23, 42, 0.9);
+}
+
+.bird-avatar__bridge {
+  width: 14px;
+  height: 4px;
+  border-radius: 999px;
+  background: #9ca3af;
+  box-shadow: 0 0 10px rgba(148, 163, 184, 0.5);
+}
+
+/* Зрачок строго по центру линзы + моргание по вертикали */
+.bird-avatar__pupil {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: #020617;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 0 3px rgba(15, 23, 42, 0.9),
+    0 0 8px rgba(34, 211, 238, 0.4);
+}
+
+.bird-avatar__pupil::after {
+  content: "";
+  position: absolute;
+  inset: -7px -2px;
+  background: #020617;
+  border-radius: inherit;
+  transform-origin: top center;
+  animation: bird-avatar-blink 6s infinite;
+  opacity: 0.98;
+}
+
+/* Брови */
+.bird-avatar__brow {
+  position: absolute;
+  width: 40px;
+  height: 7px;
+  background: #020617;
+  top: 2px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.bird-avatar__brow--left {
+  left: 18px;
+  transform: rotate(-16deg);
+}
+
+.bird-avatar__brow--right {
+  right: 18px;
+  transform: rotate(16deg);
+}
+
+/* Клюв */
+.bird-avatar__beak {
+  margin-top: 4px; /* расстояние от очков */
+  position: relative;
+  width: 46px;
+  height: 32px;
+}
+
+.bird-avatar__beak-top {
+  position: absolute;
+  width: 40px;
+  height: 18px;
+  background: #eab308;
+  border-radius: 50% 50% 40% 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 3px 0 #854d0e;
+}
+
+.bird-avatar__beak-bottom {
+  position: absolute;
+  width: 32px;
+  height: 16px;
+  background: #b45309;
+  border-radius: 0 0 60% 60%;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.65);
+}
+
+/* Крылья */
+.bird-avatar__wing {
+  position: absolute;
+  width: 42px;
+  height: 44px;
+  background: radial-gradient(circle at 30% 20%, #1f2937 0, #020617 70%);
+  border-radius: 50%;
+  top: 70px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+  opacity: 0.95;
+}
+
+.bird-avatar__wing--left {
+  left: -6px;
+}
+
+.bird-avatar__wing--right {
+  right: -6px;
+}
+
+/* Тень под птицей */
+.bird-avatar__shadow {
+  position: absolute;
+  width: 110px;
+  height: 24px;
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 50%;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: blur(6px);
+  animation: bird-avatar-glow 4s ease-in-out infinite;
+}

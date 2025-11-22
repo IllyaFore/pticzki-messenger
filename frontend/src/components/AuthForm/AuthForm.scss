@@ -1,0 +1,265 @@
+@use "../../styles/variables" as v;
+
+$accent-teal: #22d3ee;
+$accent-purple: #6366f1;
+$accent-border: rgba(148, 163, 184, 0.55);
+
+.auth-card {
+  position: relative;
+  padding: 24px 24px 28px;
+  border-radius: v.$radius-card;
+  background:
+    radial-gradient(circle at 0 0, rgba(15, 23, 42, 0.9) 0, transparent 55%),
+    radial-gradient(circle at 100% 0, rgba(30, 64, 175, 0.6) 0, transparent 55%),
+    linear-gradient(145deg, #020617 0%, #020617 40%, #020617 100%);
+  box-shadow:
+    0 22px 40px rgba(0, 0, 0, 0.95),
+    0 0 32px rgba(15, 23, 42, 0.9);
+  border: 1px solid $accent-border;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent);
+  }
+
+  &::before {
+    width: 140px;
+    height: 140px;
+    top: -60px;
+    right: -40px;
+    opacity: 0.4;
+  }
+
+  &::after {
+    width: 110px;
+    height: 110px;
+    bottom: -50px;
+    left: -30px;
+    opacity: 0.3;
+  }
+
+  /* Табы "Вход / Регистрация" */
+  &__tabs {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: v.$radius-pill;
+    background: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 0 1px rgba(30, 64, 175, 0.5);
+    margin-bottom: 16px;
+  }
+
+  &__tab {
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: v.$radius-pill;
+    cursor: pointer;
+    font-weight: 600;
+    opacity: 0.85;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease,
+      transform 0.1s ease;
+
+    &--active {
+      color: #e5e7eb;
+      background: linear-gradient(135deg, $accent-purple, $accent-teal);
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 0.9),
+        0 0 18px rgba(56, 189, 248, 0.35);
+      transform: translateY(-1px);
+    }
+  }
+
+  &__title {
+    margin: 4px 0 4px;
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #e5e7eb;
+  }
+
+  &__subtitle {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__field {
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: v.$radius-pill;
+      border: 1px solid #1f2937;
+      outline: none;
+      font-size: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #e5e7eb;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.9);
+      transition: border 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease,
+        background 0.15s ease;
+
+      &::placeholder {
+        color: rgba(148, 163, 184, 0.7);
+      }
+
+      &:focus {
+        border-color: $accent-teal;
+        box-shadow:
+          0 0 0 1px rgba(15, 23, 42, 1),
+          0 0 16px rgba(34, 211, 238, 0.35);
+        transform: translateY(-1px);
+        background: rgba(15, 23, 42, 1);
+      }
+    }
+  }
+
+  /* Алерты */
+  &__alert {
+    padding: 8px 12px;
+    border-radius: v.$radius-pill;
+    font-size: 12px;
+    font-weight: 600;
+
+    &--error {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      color: #fecaca;
+    }
+
+    &--success {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+    }
+  }
+
+  /* Кнопка отправки */
+  &__submit {
+    margin-top: 8px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    background: transparent;
+    padding: 0;
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+  }
+
+  &__button-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 18px;
+    border-radius: v.$radius-pill;
+    background: radial-gradient(circle at 0 0, #020617 0, #020617 100%);
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    box-shadow:
+      0 0 0 1px rgba(15, 23, 42, 1),
+      0 14px 30px rgba(0, 0, 0, 0.95);
+    color: #e5e7eb;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    transform: translateY(0);
+    transition: transform 0.1s ease, box-shadow 0.15s ease,
+      background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      background: linear-gradient(135deg, #020617 0%, #020617 20%, #020617 100%);
+      border-color: $accent-teal;
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 1),
+        0 0 22px rgba(34, 211, 238, 0.4);
+      color: #f9fafb;
+      transform: translateY(-1px);
+    }
+
+    &:active {
+      transform: translateY(2px);
+      box-shadow:
+        0 0 0 1px rgba(15, 23, 42, 1),
+        0 8px 18px rgba(0, 0, 0, 0.9);
+    }
+  }
+
+  /* "резинка пращи" в кнопке можно оставить, но делаем более монохромной */
+  &__sling {
+    position: relative;
+    width: 26px;
+    height: 18px;
+    border-radius: v.$radius-pill;
+    background: #020617;
+    box-shadow: inset 0 0 0 2px #0b1120;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 2px;
+      background: rgba(148, 163, 184, 0.9);
+      top: 3px;
+    }
+
+    &::before {
+      left: -10px;
+      transform: rotate(-18deg);
+    }
+
+    &::after {
+      right: -10px;
+      transform: rotate(18deg);
+    }
+  }
+
+  &__mode-switch {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: color 0.15s ease, opacity 0.15s ease;
+
+    &:hover {
+      opacity: 1;
+      color: #e5e7eb;
+    }
+  }
+
+  @media (max-width: v.$breakpoint-sm) {
+    padding: 20px 18px 24px;
+  }
+}
